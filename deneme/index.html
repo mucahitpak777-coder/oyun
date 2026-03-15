@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Manor</title>
+    <link href="https://fonts.googleapis.com/css2?family=Creepster&family=Jolly+Lodger&family=Permanent+Marker&family=Special+Elite&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="game-wrapper">
+        
+        <!-- INITIAL BOOT SCREEN -->
+        <div id="start-screen" class="screen active">
+            <h1 class="main-title">THE MANOR</h1>
+            <p class="warning-text">A Point & Click Horror Experience</p>
+            <p style="color: #666; font-size: 0.8rem; margin-bottom: 30px;">Headphones Required. Not for the faint of heart.</p>
+            <button id="start-btn" class="creepy-btn">ENTER THE GROUNDS</button>
+        </div>
+
+        <!-- STORY INTRO SCREEN -->
+        <div id="intro-screen" class="screen hidden">
+            <div class="story-text-container">
+                <p>The letter arrived three days ago. Unsigned.</p>
+                <p>It spoke of the old Blackwood estate, abandoned since the fires of 1894.</p>
+                <p>It promised answers to questions I had spent my life running from.</p>
+                <p>Now, standing before the rotting iron gates in the freezing rain, I realize my mistake.</p>
+                <p class="ominous-text">Some doors should never be opened.</p>
+                <br>
+                <button id="continue-intro-btn" class="creepy-btn">APPROACH THE MANOR</button>
+            </div>
+        </div>
+
+        <!-- MAIN GAME VIEWPORT -->
+        <div id="viewport" class="screen hidden">
+            
+            <!-- Dynamic 2D Scene Background -->
+            <div id="scene-bg"></div>
+            
+            <!-- Hotspots Container -->
+            <div id="hotspots-container"></div>
+            
+            <!-- Flashlight Overlay Mask (Only used in dark rooms) -->
+            <div id="flashlight-mask" class="hidden"></div>
+
+            <!-- Dialogue / Subtitle Box -->
+            <div id="dialogue-box" class="hidden">
+                <p id="dialogue-text"></p>
+            </div>
+
+            <!-- Inventory UI Bar -->
+            <div id="inventory-bar">
+                <div class="inv-slot" data-index="0"></div>
+                <div class="inv-slot" data-index="1"></div>
+                <div class="inv-slot" data-index="2"></div>
+                <div class="inv-slot" data-index="3"></div>
+                <div class="inv-slot" data-index="4"></div>
+                <div id="active-item-label">Currently holding: <span>Nothing</span></div>
+            </div>
+            
+        </div>
+
+        <!-- PUZZLE OVERLAYS -->
+        <!-- Padlock Overlay -->
+        <div id="puzzle-padlock" class="puzzle-overlay hidden">
+            <div class="puzzle-box">
+                <h2>RUSTY COMBINATION LOCK</h2>
+                <div class="padlock-dials">
+                    <button class="dial-btn up" data-dial="0">▲</button>
+                    <button class="dial-btn up" data-dial="1">▲</button>
+                    <button class="dial-btn up" data-dial="2">▲</button>
+                    <button class="dial-btn up" data-dial="3">▲</button>
+                    
+                    <div class="dial-val" id="dial-0">0</div>
+                    <div class="dial-val" id="dial-1">0</div>
+                    <div class="dial-val" id="dial-2">0</div>
+                    <div class="dial-val" id="dial-3">0</div>
+                    
+                    <button class="dial-btn down" data-dial="0">▼</button>
+                    <button class="dial-btn down" data-dial="1">▼</button>
+                    <button class="dial-btn down" data-dial="2">▼</button>
+                    <button class="dial-btn down" data-dial="3">▼</button>
+                </div>
+                <button id="padlock-try" class="creepy-btn">TRY OPENING</button>
+                <button class="puzzle-close">LEAVE IT</button>
+            </div>
+        </div>
+
+        <!-- Note Overlay -->
+        <div id="puzzle-note" class="puzzle-overlay hidden">
+            <div class="puzzle-box note-paper">
+                <p id="note-content">They locked me in the basement to rot. The code is... the year the old master died. 189_</p>
+                <button class="puzzle-close">PUT AWAY</button>
+            </div>
+        </div>
+
+        <!-- JUMPSCARE LAYER -->
+        <div id="jumpscare-layer" class="hidden">
+            <div id="scare-img" class="scare-base"></div>
+        </div>
+
+    </div>
+
+    <!-- AUDIO ELEMENTS -->
+    <!-- We will rely heavily on Web Audio API via JS, but we can stage generic sound effects here -->
+    
+    <script src="script.js"></script>
+</body>
+</html>

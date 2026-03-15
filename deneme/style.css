@@ -1,0 +1,250 @@
+:root {
+    --bg-dark: #020202;
+    --text-light: #e0e0e0;
+    --blood-red: #8a0303;
+    --inv-bg: #111111;
+    --theme-font: 'Special Elite', monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; user-select: none; }
+
+body {
+    background-color: #000;
+    color: var(--text-light);
+    font-family: var(--theme-font);
+    display: flex; justify-content: center; align-items: center;
+    min-height: 100vh; overflow: hidden;
+}
+
+#game-wrapper {
+    position: relative;
+    width: 1000px;
+    height: 600px;
+    background: var(--bg-dark);
+    box-shadow: 0 0 50px rgba(0,0,0,0.8);
+    border: 2px solid #222;
+    overflow: hidden;
+}
+
+/* ================================= */
+/* SCREENS & MENUS                   */
+/* ================================= */
+.screen {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    transition: opacity 1s; opacity: 1; z-index: 10;
+}
+.screen.hidden { opacity: 0; pointer-events: none; }
+
+#start-screen {
+    background: radial-gradient(circle, #222 0%, #000 100%);
+}
+
+#intro-screen {
+    background-image: url('intro_bg.png');
+    background-size: cover;
+    background-position: center;
+    justify-content: flex-end; /* Align text block to the bottom or middle */
+    padding-bottom: 100px;
+}
+
+.story-text-container {
+    background: rgba(0,0,0,0.8);
+    border: 1px solid #333;
+    padding: 30px;
+    width: 80%;
+    text-align: center;
+    box-shadow: 0 0 30px black;
+}
+.story-text-container p {
+    font-size: 1.4rem;
+    line-height: 1.8;
+    margin-bottom: 15px;
+    text-shadow: 1px 1px 5px black;
+}
+.ominous-text {
+    color: var(--blood-red);
+    font-size: 1.8rem !important;
+    font-style: italic;
+    margin-top: 20px;
+}
+
+.main-title {
+    font-family: 'Creepster', cursive; font-size: 6rem; color: var(--blood-red);
+    text-shadow: 0 0 20px rgba(255,0,0,0.5); letter-spacing: 5px; animation: heartbeat 2s infinite;
+}
+.warning-text { font-size: 1.2rem; margin-bottom: 10px; opacity: 0.8; }
+
+.creepy-btn {
+    background: transparent; color: var(--text-light); border: 2px solid var(--text-light);
+    padding: 15px 30px; font-family: var(--theme-font); font-size: 1.2rem; cursor: pointer;
+    transition: all 0.3s;
+}
+.creepy-btn:hover { background: var(--blood-red); border-color: var(--blood-red); color: white; box-shadow: 0 0 15px red; }
+
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    15% { transform: scale(1.05); }
+    30% { transform: scale(1); }
+    45% { transform: scale(1.05); }
+    60% { transform: scale(1); }
+}
+
+/* ================================= */
+/* VIEWPORT (THE GAME WORLD)         */
+/* ================================= */
+#viewport { background: #000; }
+
+#scene-bg {
+    position: absolute; top:0; left:0; width: 100%; height: 500px; /* leaving 100px for inventory */
+    background-size: cover !important; background-position: center !important;
+    transition: background-image 0.5s fade;
+    filter: sepia(30%) contrast(120%) brightness(80%);
+}
+
+/* Specific Scene Photography */
+.scene-porch { background-image: url('porch.png'); }
+.scene-foyer { background-image: url('foyer.png'); }
+.scene-kitchen { background-image: url('kitchen.png'); }
+.scene-basement { background-image: url('basement.png'); }
+.scene-hallway { background-image: url('hallway.png'); }
+.scene-bedroom { background-image: url('bedroom.png'); }
+.scene-greenhouse { background-image: url('greenhouse.png'); }
+
+/* HOTSPOTS */
+#hotspots-container {
+    position: absolute; top:0; left:0; width:100%; height:500px; z-index: 5;
+}
+.hotspot {
+    position: absolute; cursor: pointer;
+    border: 1px dotted rgba(255,255,255,0.0); /* visible slightly to debug, invisible in prod unless hovering maybe? */
+}
+.hotspot:hover {
+    border-color: rgba(255,255,255,0.2);
+    box-shadow: inset 0 0 20px rgba(255,255,255,0.1);
+}
+
+/* DIALOGUE & FEEDBACK */
+#dialogue-box {
+    position: absolute; bottom: 120px; left: 50%; transform: translateX(-50%);
+    width: 80%; background: rgba(0,0,0,0.8); border: 1px solid #444; padding: 15px;
+    text-align: center; font-size: 1.2rem; z-index: 20; color: white;
+}
+#dialogue-box.hidden { display: none; }
+
+/* ================================= */
+/* INVENTORY SYSTEM                  */
+/* ================================= */
+#inventory-bar {
+    position: absolute; bottom: 0; left: 0; width: 100%; height: 100px;
+    background: var(--inv-bg); border-top: 2px solid #333;
+    display: flex; justify-content: center; align-items: center; gap: 15px; z-index: 30;
+}
+
+.inv-slot {
+    width: 70px; height: 70px; border: 2px solid #444; background: #000;
+    cursor: pointer; display: flex; justify-content: center; align-items: center;
+    font-size: 2rem;
+}
+.inv-slot:hover { border-color: #888; }
+.inv-slot.active-item { border-color: var(--blood-red); box-shadow: inset 0 0 10px red; }
+.inv-slot.empty { cursor: default; }
+
+.inv-img {
+    width: 60px; height: 60px;
+    object-fit: contain;
+    mix-blend-mode: screen; /* Merges the black image background with the dark inventory slot */
+}
+
+#active-item-label {
+    position: absolute; top: 5px; left: 10px; font-size: 0.8rem; color: #888;
+}
+#active-item-label span { color: white; font-weight: bold;}
+
+
+/* ================================= */
+/* FLASHLIGHT OVERLAY                */
+/* ================================= */
+#flashlight-mask {
+    position: absolute; top:0; left:0; width: 100%; height: 500px;
+    background: radial-gradient(circle 100px at 50% 50%, transparent 20%, rgba(0,0,0,0.95) 80%, black 100%);
+    pointer-events: none; z-index: 10;
+}
+#flashlight-mask.hidden { display: none; }
+
+/* ================================= */
+/* PUZZLE OVERLAYS                   */
+/* ================================= */
+.puzzle-overlay {
+    position: absolute; top:0; left:0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.9); z-index: 50;
+    display: flex; justify-content: center; align-items: center;
+}
+.puzzle-overlay.hidden { display: none; }
+
+.puzzle-box {
+    background: #1a1a1a; border: 2px solid #555; padding: 30px; text-align: center;
+}
+.puzzle-close { margin-top: 20px; padding: 10px; background: #333; color: white; border: none; cursor: pointer;}
+.puzzle-close:hover { background: #555; }
+
+/* Specific: Padlock */
+.padlock-dials { display: flex; gap: 20px; justify-content: center; margin: 20px 0; }
+.dial-btn { background: #333; color: white; border: 1px solid #555; width: 40px; height: 30px; cursor: pointer; font-size: 1.2rem;}
+.dial-val { font-size: 3rem; background: #050505; border: 2px inset #555; width: 60px; height: 80px; line-height: 80px;}
+#padlock-try { display: block; margin: 0 auto 10px auto; }
+
+/* Specific: Note Paper */
+.note-paper {
+    background: #e6dac3; color: #1a0b0b; font-family: 'Permanent Marker', cursive; font-size: 1.5rem;
+    padding: 40px; border-radius: 5px; box-shadow: 0 0 20px inset rgba(0,0,0,0.5); transform: rotate(2deg);
+    max-width: 400px; text-align: left; line-height: 1.6;
+}
+
+/* ================================= */
+/* JUMPSCARES                        */
+/* ================================= */
+#jumpscare-layer {
+    position: absolute; top:0; left:0; width:100%; height:100%;
+    z-index: 9999; background: black; pointer-events: none;
+    display: flex; justify-content: center; align-items: center;
+}
+#jumpscare-layer.hidden { display: none; }
+
+.scare-base {
+    width: 100vw; height: 100vh;
+    background-image: url('jumpscare.png');
+    background-size: cover;
+    background-position: center;
+    transform: scale(0.1);
+    opacity: 0;
+}
+
+.scare-zoom {
+    animation: scareZoomTone 0.2s cubic-bezier(0.1, 0.9, 0.2, 1) forwards, shakeViolent 0.05s infinite;
+}
+
+@keyframes scareZoomTone {
+    0% { transform: scale(0.1); opacity: 0; filter: brightness(0); }
+    100% { transform: scale(1.5); opacity: 1; filter: brightness(1.5) contrast(1.5); }
+}
+
+@keyframes shakeViolent {
+    0% { transform: scale(1.5) translate(0px, 0px) rotate(0deg); }
+    25% { transform: scale(1.55) translate(-30px, 20px) rotate(-3deg); }
+    50% { transform: scale(1.45) translate(20px, -30px) rotate(3deg); }
+    75% { transform: scale(1.6) translate(-20px, -20px) rotate(-1deg); }
+    100% { transform: scale(1.5) translate(30px, 30px) rotate(2deg); }
+}
+
+@keyframes pulseRed {
+    0% { box-shadow: 0 0 10px rgba(255,0,0,0.5); border-color: rgba(255,0,0,0.4); }
+    50% { box-shadow: 0 0 30px rgba(255,0,0,1); border-color: rgba(255,0,0,1); }
+    100% { box-shadow: 0 0 10px rgba(255,0,0,0.5); border-color: rgba(255,0,0,0.4); }
+}
+
+@keyframes vibrate {
+    0% { transform: translate(0); }
+    50% { transform: translate(-20px, 20px) scale(1.1); }
+    100% { transform: translate(20px, -20px) scale(1.0); }
+}
